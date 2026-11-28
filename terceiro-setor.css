@@ -207,7 +207,7 @@ input {
         Manrope,
         sans-serif;
 
-    font-size: 11px;
+    font-size: 13px;
 
     letter-spacing: 1.5px;
 
@@ -223,7 +223,7 @@ input {
     color:
         var(--text-light);
 
-    font-size: 6px;
+    font-size: 10px;
 
     letter-spacing: 1.3px;
 
@@ -324,7 +324,7 @@ input {
     color:
         var(--navy);
 
-    font-size: 10px;
+    font-size: 13px;
 
     font-weight: 700;
 
@@ -339,7 +339,7 @@ input {
     color:
         var(--green);
 
-    font-size: 9px;
+    font-size: 12px;
 
     transition:
         transform .3s ease;
@@ -568,7 +568,7 @@ input {
     color:
         var(--green);
 
-    font-size: 8px;
+    font-size: 12px;
 
     font-weight: 700;
 
@@ -672,7 +672,7 @@ input {
     border-radius:
         11px;
 
-    font-size: 10px;
+    font-size: 13px;
 
     font-weight: 700;
 
@@ -709,7 +709,7 @@ input {
 
 .button-primary i {
 
-    font-size: 9px;
+    font-size: 12px;
 
     transition:
         transform .3s ease;
@@ -816,7 +816,7 @@ input {
     color:
         var(--text-light);
 
-    font-size: 7px;
+    font-size: 12px;
 
     line-height: 1.4;
 
@@ -830,7 +830,7 @@ input {
     color:
         var(--text);
 
-    font-size: 9px;
+    font-size: 10px;
 
 }
 

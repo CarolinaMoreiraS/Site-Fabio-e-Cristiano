@@ -11,8 +11,8 @@
     --navy: #153e47;
     --navy-dark: #0b292f;
 
-    --green: #168c76;
-    --green-light: #43bea3;
+    --green: #1a1e5c;
+    --green-light: #304d83;
     --green-soft: #e8f5f1;
 
     --text: #17353b;
@@ -2762,8 +2762,8 @@ body.dark-theme
 }
 
 .header-logo {
-    width: 145px;
-    height: 55px;
+    width: 120px;
+    height: 40px;
 
     object-fit: contain;
     object-position: left center;
@@ -2800,21 +2800,9 @@ body.dark-theme
 }
 
 
-/* Tema claro */
-
-body:not(.dark-theme) .hero-logo {
-    filter:
-        drop-shadow(0 15px 30px rgba(21, 62, 71, .12));
-}
 
 
-/* Tema escuro */
 
-body.dark-theme .hero-logo {
-    filter:
-        drop-shadow(0 0 18px rgba(56, 198, 167, .15))
-        drop-shadow(0 18px 35px rgba(0, 0, 0, .25));
-}
 
 
 /* Responsivo */
@@ -3433,4 +3421,184 @@ body.dark-theme
 .whatsapp-button-icon {
     background:
         rgba(37, 211, 102, .10);
+}
+
+/* =====================================================
+   CFD SOLUCOES CONTABEIS — HERO COM EFEITO PARALLAX
+   Ajustes finais: banner em tela cheia e menu sobreposto
+===================================================== */
+
+/* Paleta principal da identidade CFD */
+:root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --surface-soft: #edf1f5;
+    --navy: #0b1d35;
+    --navy-dark: #061326;
+    --green: #aeb8c5;
+    --green-light: #d6dce4;
+    --green-soft: #e9edf2;
+    --text: #17263b;
+    --text-soft: #647184;
+    --text-light: #8995a5;
+    --border: #dce2e9;
+}
+
+/* O hero começa atrás do menu e ocupa a primeira tela */
+.hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 150px 0 80px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: #08172b;
+    background-image:
+        linear-gradient(180deg, rgba(5, 16, 32, .48), rgba(5, 16, 32, .72)),
+        url("logo-cfd contabeis.png");
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+/* Desliga a antiga logo centralizada: a imagem agora é o banner do hero */
+.hero-brand {
+    display: none !important;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero .eyebrow,
+.hero h1,
+.hero .hero-description,
+.hero .hero-indicators,
+.hero .scroll-indicator {
+    color: #f5f7fa;
+}
+
+.hero .eyebrow,
+.hero .hero-brand-mark,
+.hero h1 span,
+.hero .indicator-number {
+    color: #d5dce5;
+}
+
+.hero .eyebrow-line {
+    background: #c4ccd7;
+}
+
+.hero .hero-description {
+    color: rgba(245, 247, 250, .82);
+}
+
+.hero .hero-indicators {
+    border-top-color: rgba(255,255,255,.28);
+    border-bottom-color: rgba(255,255,255,.28);
+}
+
+.hero .hero-indicators > div {
+    color: rgba(255,255,255,.88);
+    border-right-color: rgba(255,255,255,.22);
+}
+
+.hero .explore-button {
+    background: rgba(255,255,255,.92);
+    color: #0b1d35;
+    border-color: rgba(255,255,255,.45);
+}
+
+.hero .explore-button div {
+    background: #0b1d35;
+    color: #fff;
+}
+
+.hero .scroll-indicator span {
+    color: rgba(255,255,255,.72);
+}
+
+.hero .scroll-indicator div {
+    background: linear-gradient(#d5dce5, transparent);
+}
+
+/* Menu translúcido sobre a imagem */
+.header {
+    background: rgba(6, 19, 38, .58);
+    border-bottom: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.header .brand-info strong,
+.header .brand-info span,
+.header .nav a {
+    color: #f5f7fa;
+}
+
+.header .nav a:hover {
+    color: #d5dce5;
+}
+
+.header .nav a::after {
+    background: #d5dce5;
+}
+
+.header .theme-toggle,
+.header .menu-toggle {
+    background: rgba(255,255,255,.10);
+    border-color: rgba(255,255,255,.25);
+    color: #fff;
+}
+
+.header.scrolled {
+    background: rgba(6, 19, 38, .94);
+    box-shadow: 0 8px 35px rgba(0,0,0,.18);
+}
+
+/* Mantém o efeito estável em celulares, onde fixed costuma falhar */
+@media (max-width: 760px) {
+    .hero {
+        min-height: 100svh;
+        padding: 125px 0 70px;
+        background-attachment: scroll;
+        background-position: center center;
+    }
+
+    .header .nav {
+        background: #0b1d35;
+        border-color: rgba(255,255,255,.16);
+    }
+
+    .header .nav a {
+        color: #f5f7fa;
+    }
+
+    .hero .hero-indicators {
+        max-width: 300px;
+    }
+}
+
+@media (max-width: 500px) {
+    .hero {
+        min-height: 100svh;
+        padding-top: 115px;
+        background-position: center center;
+    }
+}
+
+/* Acessibilidade: respeita a preferência por movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero {
+        background-attachment: scroll;
+    }
 }

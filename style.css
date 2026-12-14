@@ -1839,3 +1839,113 @@ img {
     }
 
 }
+
+/* =========================================================
+   CFD — BRILHO METÁLICO NOS ÍCONES DOS SERVIÇOS
+   ========================================================= */
+
+.accounting-service-card .service-icon {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+
+    color: #aebbc8;
+    border: 1px solid rgba(174, 187, 200, .65);
+
+    background: linear-gradient(
+        135deg,
+        #ffffff 0%,
+        #dce3e9 25%,
+        #aebbc8 50%,
+        #eef2f5 75%,
+        #aebbc8 100%
+    );
+
+    box-shadow:
+        0 0 8px rgba(174, 187, 200, .15),
+        inset 0 1px 3px rgba(255, 255, 255, .9);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* Ícone em prata */
+
+.accounting-service-card .service-icon i {
+    position: relative;
+    z-index: 2;
+
+    background: linear-gradient(
+        135deg,
+        #52687d,
+        #aebbc8,
+        #52687d
+    );
+
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    filter: drop-shadow(0 1px 1px rgba(255,255,255,.8));
+}
+
+/* Faixa de luz que atravessa o ícone */
+
+.accounting-service-card .service-icon::after {
+    position: absolute;
+    z-index: 1;
+    top: -50%;
+    left: -100%;
+
+    width: 55%;
+    height: 200%;
+
+    content: "";
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.95),
+        transparent
+    );
+
+    transform: rotate(30deg);
+    animation: icon-silver-shine 4s ease-in-out infinite;
+}
+
+/* Iluminação ao passar o mouse */
+
+.accounting-service-card:hover .service-icon {
+    transform: translateY(-4px) scale(1.08);
+
+    border-color: #b8c9d8;
+
+    box-shadow:
+        0 0 12px rgba(174, 187, 200, .45),
+        0 0 25px rgba(174, 187, 200, .22),
+        inset 0 1px 5px rgba(255,255,255,.95);
+}
+
+@keyframes icon-silver-shine {
+
+    0%, 65% {
+        left: -100%;
+    }
+
+    85%, 100% {
+        left: 160%;
+    }
+
+}
+
+/* Respeita usuários que preferem menos animações */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .accounting-service-card .service-icon::after {
+        animation: none;
+    }
+
+}

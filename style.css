@@ -1056,6 +1056,7 @@ img {
         place-items: center;
     }
 
+    
     .nav {
         position: absolute;
         top: var(--header-height);
@@ -1065,10 +1066,12 @@ img {
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        padding: 8px 20px 16px;
-        border-bottom: 1px solid var(--line);
-        background: white;
-        box-shadow: 0 15px 25px rgba(12,29,51,.07);
+        padding: 12px 24px 20px;
+        background: linear-gradient(160deg, #0b1d35, #07162b);
+        border-top: 1px solid rgba(220, 227, 233, .15);
+        border-bottom: 1px solid rgba(220, 227, 233, .2);
+        box-shadow: 0 18px 30px rgba(7, 22, 43, .25);
+        z-index: 1000;
     }
 
     .nav.active,
@@ -1077,14 +1080,28 @@ img {
     }
 
     .nav a {
-        padding: 12px 0;
-        border-bottom: 1px solid #edf0f3;
+        display: block;
+        padding: 16px 4px;
+        border-bottom: 1px solid rgba(220, 227, 233, .12);
+        color: #dce3e9;
         font-size: 13px;
+        letter-spacing: .04em;
+        transition: color .25s ease, padding-left .25s ease;
+    }
+
+    .nav a:hover {
+        color: #ffffff;
+        padding-left: 10px;
+    }
+
+    .nav a:last-child {
+        border-bottom: none;
     }
 
     .nav a::after {
         display: none;
     }
+
 
     .hero {
         min-height: 500px;

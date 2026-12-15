@@ -492,27 +492,73 @@ telefone.addEventListener("input", event => {
 });
 
 
-/* ENVIO */
+/* =====================================================
+   ENVIO DO FORMULÁRIO — CFD
+===================================================== */
 
-contactForm.addEventListener("submit", event => {
+contactForm.addEventListener("submit", async event => {
 
     event.preventDefault();
 
-
     if (!contactForm.checkValidity()) {
-
         contactForm.reportValidity();
-
         return;
-
     }
 
+    const submitButton =
+        document.getElementById("submitButton");
 
-    formStatus.className =
-        "form-status success";
+    const buttonText =
+        submitButton.querySelector("span");
 
+    const originalText =
+        buttonText.textContent;
 
-    formStatus.textContent =
-        "Formulário preenchido corretamente. Preparando o envio...";
+    submitButton.disabled = true;
+    buttonText.textContent = "Enviando...";
+
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    try {
+
+        const formData = new FormData(contactForm);
+
+        const response = await fetch("enviar-contato.php", {
+            method: "POST",
+            body: formData
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Não foi possível enviar sua solicitação."
+            );
+        }
+
+        formStatus.className = "form-status success";
+        formStatus.textContent =
+            "Sua solicitação foi enviada com sucesso! Em breve entraremos em contato.";
+
+        contactForm.reset();
+
+        charCount.textContent = "0 / 500";
+
+    } catch (error) {
+
+        formStatus.className = "form-status error";
+
+        formStatus.textContent =
+            error.message === "Failed to fetch"
+                ? "Não foi possível conectar ao servidor. Tente novamente mais tarde."
+                : error.message;
+
+    } finally {
+
+        submitButton.disabled = false;
+        buttonText.textContent = originalText;
+
+    }
 
 });
